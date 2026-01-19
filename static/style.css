@@ -1,0 +1,183 @@
+/* review page styling */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fafafa;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  color: #333;
+}
+
+/* Header of review page */
+h1 {
+  background-color: #cdb4db;
+  color: #222;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Search bar */
+form {
+  margin: 20px 0;
+}
+input {
+  padding: 8px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+button {
+  padding: 8px 15px;
+  background-color: #b56576;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #8d4360;
+}
+
+/* Grid layout */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  padding: 10px;
+}
+
+/* Card styling */
+.card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  width: 240px;
+  padding: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+.card h3 {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.card p strong {
+  color: #444;
+}
+
+.card p {
+  margin: 5px 0;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.card a {
+  text-decoration: none;
+  color: #b56576;
+  font-weight: bold;
+}
+.card a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  margin-top: 30px;
+  padding: 15px 0;
+  background-color: #cdb4db;
+  color: #222;
+  font-size: 0.9em;
+}
+
+/* Simple horizontal tabs that match your current style */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 10px 0 16px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.pill:hover {
+  border-color: #bbb;
+}
+
+.pill.active {
+  background: #b56576;   /* reuse your button color */
+  color: #fff;
+  border-color: #b56576;
+}
+
+.detail-box {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.detail-box h3 {
+  color: #333;
+  margin-top: 0;
+}
+
+.detail-box p {
+  color: #555;
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+/* ===== Item page layout ===== */
+.container-narrow {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Reuse your card look, but ensure left text on reviews */
+.card-left {
+  text-align: left;
+}
+
+/* Section divider */
+.section-divider {
+  max-width: 900px;
+  margin: 20px auto;
+  border: none;
+  border-top: 1px solid #eee;
+}
+
+/* Reviews grid uses your .grid but we can keep spacing tight */
+.reviews-grid .card {
+  /* inherits your .card styles */
+}
+
+/* Back link styling (same color family as site) */
+.back-link {
+  display: inline-block;
+  margin: 20px 0;
+  color: #b56576;
+  font-weight: bold;
+  text-decoration: none;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+

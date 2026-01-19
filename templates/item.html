@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ product.get('Title') or product.get('Clothes Title') or 'Item Details' }}</title>
+   <!-- links to our main CSS file inside the "static" folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+   <!-- Header section -->
+  <h1>Item Details</h1>
+  <p>Full product information and reviews</p>
+
+  <!-- Product details box -->
+  <div class="detail-box">
+     <!-- show product name or "Untitled if missing" -->
+    <h3>{{ product.get('Title') or 'Untitled' }}</h3>
+    <!-- Label important details and display them nicely -->
+    <p><strong>Clothes Title:</strong> {{ product.get('Clothes Title','') }}</p>
+    <p><strong>Category:</strong> {{ product.get('Class Name','') }}</p>
+    <p><strong>Item ID:</strong> {{ product.get('Clothing ID','') }}</p>
+    <p><strong>Description:</strong><br>{{ product.get('Clothes Description','') }}</p>
+  </div>
+<!-- A straightforward horizontal divider to divide parts -->
+  <hr class="section-divider">
+
+  <!-- reviews section -->
+  <div class="container-narrow">
+    <h2>Reviews</h2>
+    <!--  If reviews exist, display them as cards -->
+    {% if reviews %}
+      <div class="grid reviews-grid">
+        {% for r in reviews %}
+          <div class="card">
+            <h3>{{ r.get('Title') or 'Untitled Review' }}</h3>
+            <p>{{ r.get('Review Text','') }}</p>
+            <!-- Only show the rating if it exists -->
+            {% if r.get('Rating') not in [None, ''] %}
+              <p><strong>Rating:</strong> {{ r.get('Rating') }}</p>
+            {% endif %}
+            <!-- Show whether the reviewer recommended it -->
+            {% if r.get('Recommended IND') not in [None, ''] %}
+              <p><strong>Recommendation:</strong>
+                {% if r.get('Recommended IND') in [1, '1', True, 'true', 'True'] %}
+                  ✅ Recommended
+                {% else %}
+                  ❌ Not Recommended
+                {% endif %}
+              </p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <!-- Display a cordial message if there are no reviews.-->
+      <p>No reviews yet for this item.</p>
+    {% endif %}
+      <!-- link to return to the home screen -->
+    <a href="/" class="back-link">← Back to Home</a>
+  </div>
+  <!-- footer of that page -->
+  <footer>
+    <p>©️ 2025 My Clothing Review Website</p>
+  </footer>
+</body>
+</html>

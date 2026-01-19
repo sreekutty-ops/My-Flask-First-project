@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🛍 My Clothing Review Website</title>
+   <!-- links to our main CSS file inside the "static" folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <!-- Header- introduces what the site is about   -->
+  <h1>🛍 My Clothing Review Website</h1>
+  <p>Find outfits you love and see what others think!</p>
+
+<!-- Category Tabs (such as little buttons to navigate between Dresses, All Clothes, etc.) -->
+  <div class="tabs">
+    <!-- the first "pill" always displays every item -->
+    <a class="pill {{ '' if active_category else 'active' }}" href="/">All Clothing</a>
+    <!-- loop through first 8 departments from the Flask variable “categories” -->
+    {% for c in categories[:8] %}
+    <!--If the user clicked on this category, the pill would become active (highlighted). -->
+    <a class="pill {{ 'active' if active_category and active_category|lower == c|lower else '' }}"
+    href="{{ url_for('home', category=c, q=query) }}">
+   {{ c }}
+      </a>
+    {% endfor %}
+    <!-- "Add Review" is pushed to the extreme right by this spacer. -->
+    <span class="spacer"></span>
+    <!-- link to review submission page -->
+    <a class="pill" href="/review">Add Review</a>
+  </div>
+
+  <!-- Search Bar so users can type jeans, jacket etc. -->
+  <form method="get" class="search">
+    <input type="text" name="q" placeholder="Search for clothes..." value="{{ query or '' }}">
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- it tells how many items are matched  -->
+  {% if query %}
+    <p><strong>{{ count }}</strong> item(s) found for “{{ query }}”</p>
+  {% else %}
+    <p>Showing all available items</p>
+  {% endif %}
+
+  <!-- each items  shows a small grid -->
+  <div class="grid">
+    {% for item in items %}
+      <div class="card">
+        <!-- product title; if it is absent, revert to "Untitled" -->
+        <h3>{{ item.get('Title') or item.get('Clothes Title') or 'Untitled' }}</h3>
+        <p><strong>Clothes Title:</strong> {{ item.get('Clothes Title') }}</p>
+        <p><strong>Category:</strong> {{ item.get('Class Name') }}</p>
+        <p><strong>ID:</strong> {{ item.get('Clothing ID') }}</p>
+        <!-- button to access that product's info page -->
+        <a href="/item/{{ item.get('Clothing ID') }}">View Details →</a>
+      </div>
+    {% endfor %}
+  </div>
+  <!-- Display the eight most recent reviews from that department if a category is active -->
+  {% if active_category and recent_reviews %}
+    <hr class="section-divider">
+    <h2>Latest reviews in {{ active_category }}</h2>
+<!-- A grid of miniature review cards -->
+    <div class="grid">
+      {% for r in recent_reviews %}
+        <div class="card">
+          <!-- review title or "Review" by default -->
+          <h3>{{ r.get('Title') or 'Review' }}</h3>
+          <!-- indicate the product to which this review relates -->
+          <p><em>ID {{ r.get('Clothing ID') }}</em> — {{ r.get('Clothes Title') or 'Item' }}</p>
+          <p>{{ r.get('Review Text') }}</p>
+          <p>
+            <strong>
+              {{ '✅ Recommended' if r.get('Recommended IND') in [1, '1'] else '❌ Not Recommended' }}
+            </strong>
+          </p>
+          <!-- link to the item's whole page -->
+          <a href="/item/{{ r.get('Clothing ID') }}">View item →</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 My Clothing Review Website</p>
+  </footer>
+</body>
+</html>

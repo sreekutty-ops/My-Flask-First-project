@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submit Clothing Review</title>
+   <!-- links to our main CSS file inside the "static" folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='review.css') }}">
+</head>
+<body>
+  <!-- page header -->
+  <h2>Submit Clothing Review</h2>
+  <!--  Review form  where users may write and submit reviews of apparel-->
+  <form method="POST" action="/review">
+    <label>Review Title:</label>
+    <input type="text" name="title" required>
+    <!-- Determine which article of apparel is being reviewed -->
+    <label>Clothing ID:</label>
+    <input type="text" name="clothing_id" required>
+    <!-- If the user wishes to create a new ID, tick the option for adding a new product. -->
+    <label><input type="checkbox" name="new_id"> Check this if you are adding a new clothing ID</label>
+
+    <label>Clothing Name:</label>
+    <input type="text" name="name">
+
+    <label>Clothing Description:</label>
+    <input type="text" name="description">
+
+    <label>Clothing Category (Tops, Bottoms, Dresses, Jackets, etc.):</label>
+    <input type="text" name="category">
+    <label>Do you recommend this item?</label><br>
+    <input type="radio" name="recommend" value="1"> ✅ Yes, I recommend it<br>
+    <input type="radio" name="recommend" value="0"> ❌ No, I don’t recommend it<br><br>
+    <label>Rating (1-5):</label>
+    <input type="number" name="rating" min="1" max="5" step="1">
+
+
+
+    <label>Review Description:</label>
+    <textarea name="review" rows="5" placeholder="Write your review here..."></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  {% if success %}
+    <p class="success">{{ success }}</p>
+  {% endif %}
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+  {% if prediction %}
+    <p class="prediction"><strong>Model Prediction:</strong> {{ prediction }}</p>
+  {% endif %}
+
+  <hr>
+  <h2>🧾 Submitted Reviews</h2>
+
+  {% if saved_reviews %}
+    {% for r in saved_reviews %}
+      <div class="review-box">
+        <h3>{{ r.get('Title') or 'Untitled Review' }}</h3>
+        <p><strong>Clothing ID:</strong> {{ r.get('Clothing ID','') }}</p>
+        {% if r.get('Department Name') %}
+          <p><strong>Category:</strong> {{ r.get('Department Name') }}</p>
+        {% endif %}
+        {% if r.get('Clothes Title') %}
+          <p><strong>Name:</strong> {{ r.get('Clothes Title') }}</p>
+        {% endif %}
+        {% if r.get('Clothes Description') %}
+          <p><strong>Description:</strong> {{ r.get('Clothes Description') }}</p>
+        {% endif %}
+        <p><strong>Review:</strong> {{ r.get('Review Text','') }}</p>
+
+        {% if r.get('Recommended IND') is not none and r.get('Recommended IND') != '' %}
+          <p><strong>Prediction:</strong>
+            {% if r.get('Recommended IND') in [1, '1', True, 'true', 'True'] %}
+              ✅ Recommended
+            {% else %}
+              ❌ Not Recommended
+            {% endif %}
+          </p>
+        {% endif %}
+
+        {% if r.get('Clothing ID') %}
+          <p><a href="/item/{{ r.get('Clothing ID') }}">View item →</a></p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="no-reviews">No reviews submitted yet.</p>
+  {% endif %}
+
+  <div class="back">
+    <a href="/">← Back to Home</a>
+  </div>
+</body>
+</html>
